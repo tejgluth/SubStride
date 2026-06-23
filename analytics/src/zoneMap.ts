@@ -32,7 +32,7 @@ export const zoneMap: ZoneDefinition[] = [
 ];
 
 export function reorderChannelsByZone(rawPressure: number[], channelMap = zoneMap): number[] {
-  if (rawPressure.length < 16) {
+  if (rawPressure.length !== 16) {
     throw new Error(`Expected 16 pressure channels, received ${rawPressure.length}`);
   }
   return channelMap.map((zone) => rawPressure[zone.defaultChannelIndex] ?? 0);
