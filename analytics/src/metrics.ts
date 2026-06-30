@@ -617,7 +617,7 @@ export function combineFootMetrics(left?: RunMetrics, right?: RunMetrics): RunMe
 }
 
 export function scoreCategory(score: number): "low" | "moderate" | "high" | "very_high" {
-  if (score <= 35) return "low";
+  if (score < 35) return "low";
   if (score < 65) return "moderate";
   if (score < 85) return "high";
   return "very_high";
