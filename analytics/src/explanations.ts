@@ -403,7 +403,7 @@ export function buildOpenAiExplanationPrompt(input: AiPromptInput): { system: st
 export function canShowAiExplanation(metrics: RunMetrics | undefined): boolean {
   if (!metrics) return false;
   if (!metrics.confidence) return false;
-  if (!metrics.totalTrainingLoad || typeof metrics.totalTrainingLoad.value.score0To100 !== "number" || Number.isNaN(metrics.totalTrainingLoad.value.score0To100)) return false;
+  if (!metrics.totalTrainingLoad || typeof metrics.totalTrainingLoad.value.score0To100 !== "number" || !Number.isFinite(metrics.totalTrainingLoad.value.score0To100)) return false;
   if (!metrics.trainingStrain || typeof metrics.trainingStrain.value !== "number" || !Number.isFinite(metrics.trainingStrain.value)) return false;
   if (!metrics.categoryScores) return false;
   return true;
