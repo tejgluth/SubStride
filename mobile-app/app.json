@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "SubStride",
+    "slug": "substride-lab",
+    "scheme": "substride",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "lab.substride.mobile",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSBluetoothAlwaysUsageDescription": "SubStride connects to SubStride pods after a run to sync locally recorded sensor logs.",
+        "NSBluetoothPeripheralUsageDescription": "SubStride connects to SubStride pods after a run to sync locally recorded sensor logs."
+      }
+    },
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": []
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

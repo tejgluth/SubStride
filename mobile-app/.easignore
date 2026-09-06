@@ -1,0 +1,7 @@
+.expo
+android/.gradle
+android/app/build
+ios/Pods
+ios/build
+node_modules
+*.log
