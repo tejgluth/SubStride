@@ -80,7 +80,7 @@ export function parseFileChunkResponse(bytes: Uint8Array): FileChunk {
   if (payloadLength > bytes.length - 12) {
     throw new Error('Chunk payload length exceeds frame size');
   }
-  if (offset > totalSize || offset + payloadLength >= totalSize) {
+  if (offset > totalSize || offset + payloadLength > totalSize) {
     throw new Error('Chunk payload range exceeds total size');
   }
   return { offset, totalSize, payload: bytes.slice(12, 12 + payloadLength) };
